@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b14" />
+  <meta name="description" content="Czółko Online – imprezowa gra, w której widzisz hasła wszystkich oprócz własnego. Zgaduj swoje hasło i wygraj ze znajomymi!" />
+  <meta property="og:title" content="Czółko Online" />
+  <meta property="og:description" content="Widzisz hasła wszystkich. Nie widzisz tylko swojego. Zgadnij je i przejmij prowadzenie!" />
+  <meta property="og:type" content="website" />
+  <title>Czółko Online – imprezowa gra w zgadywanie haseł</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-blob bg-blob--lime"></span>
+    <span class="bg-blob bg-blob--pink"></span>
+    <span class="bg-blob bg-blob--violet"></span>
+    <span class="bg-grid"></span>
+  </div>
+
+  <div id="app"></div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <div id="connection-overlay" class="overlay is-hidden" role="alertdialog" aria-modal="true" aria-labelledby="overlay-title">
+    <div class="overlay-card">
+      <div id="overlay-spinner" class="spinner" aria-hidden="true"></div>
+      <h2 id="overlay-title">Łączenie…</h2>
+      <p id="overlay-text">Za chwilę dołączysz do gry.</p>
+      <div id="overlay-actions" class="overlay-actions"></div>
+    </div>
+  </div>
+
+  <dialog id="confirm-dialog" class="modal">
+    <div class="modal-inner">
+      <h2 id="modal-title">Na pewno?</h2>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn btn--ghost">Anuluj</button>
+        <button type="button" id="modal-ok" class="btn btn--danger">Tak</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Do działania gry potrzebny jest JavaScript. Włącz go w przeglądarce i odśwież stronę.</div>
+  </noscript>
+
+  <script src="js/vendor/peerjs.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
